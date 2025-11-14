@@ -1,0 +1,133 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Client Dashboard - G7 Security</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <style>
+        /* GENERAL PAGE SETTINGS */
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background-color: #f4f6f9;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        /* HEADER */
+        header {
+            background: #1e1e2f;
+            color: white;
+            padding: 15px 30px;
+            text-align: center;
+            font-size: 24px;
+            font-weight: 600;
+            letter-spacing: 1px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+        }
+
+        /* MAIN CONTAINER */
+        .dashboard-container {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            padding: 30px;
+        }
+
+        /* DASHBOARD CARD */
+        .dashboard-card {
+            background: #ffffff;
+            width: 100%;
+            max-width: 950px;
+            border-radius: 12px;
+            padding: 30px 40px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            text-align: left;
+        }
+
+        .dashboard-card h2 {
+            color: #333;
+            font-size: 22px;
+            margin-bottom: 10px;
+        }
+
+        .dashboard-card p {
+            color: #555;
+            font-size: 16px;
+            line-height: 1.6;
+        }
+
+        /* MENU BUTTONS */
+        .menu {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 25px;
+        }
+
+        .menu a {
+            flex: 1 1 45%;
+            background: #007bff;
+            color: white;
+            text-decoration: none;
+            text-align: center;
+            padding: 12px 0;
+            border-radius: 8px;
+            font-weight: 500;
+            transition: background 0.3s ease;
+        }
+
+        .menu a:hover {
+            background: #0056b3;
+        }
+
+        /* FOOTER */
+        footer {
+            background: #1e1e2f;
+            color: #bbb;
+            text-align: center;
+            padding: 15px 0;
+            font-size: 14px;
+            box-shadow: 0 -2px 8px rgba(0,0,0,0.2);
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 700px) {
+            .dashboard-card {
+                padding: 20px;
+            }
+            .menu a {
+                flex: 1 1 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>G7 Security — Client Dashboard</header>
+
+    <div class="dashboard-container">
+        <div class="dashboard-card">
+            <h2>Welcome, {{ request.user.username }}!</h2>
+            <p>You are logged in as <b>{{ request.user.role }}</b>.</p>
+
+            <p>
+                Welcome to your client dashboard. From here, you can view security reports,
+                communicate with our team, and manage your service interactions.
+            </p>
+
+            <div class="menu">
+                <a href="{% url 'accounts:view_reports' %}">📋 View Reports</a>
+                <a href="{% url 'accounts:view_schedule' %}">📅 View Schedule</a>
+                <a href="{% url 'accounts:contact_support' %}">💬 Contact Support</a>
+                <a href="{% url 'accounts:logout' %}">🚪 Logout</a>
+            </div>
+        </div>
+    </div>
+
+    <footer>&copy; 2025 G7 Security. All Rights Reserved.</footer>
+</body>
+</html>

@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Attendance Records</title>
+</head>
+<body style="text-align:center; font-family:Arial;">
+    <h2>All Attendance Records</h2>
+    <table border="1" align="center" cellpadding="8">
+        <tr>
+            <th>Guard</th>
+            <th>Date</th>
+            <th>Check-In</th>
+            <th>Check-Out</th>
+            <th>Status</th>
+        </tr>
+        {% for record in records %}
+        <tr>
+            <td>{{ record.guard.username }}</td>
+            <td>{{ record.date }}</td>
+            <td>{{ record.check_in|default:"—" }}</td>
+            <td>{{ record.check_out|default:"—" }}</td>
+            <td>{{ record.status }}</td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="5">No records yet.</td></tr>
+        {% endfor %}
+    </table>
+</body>
+</html>

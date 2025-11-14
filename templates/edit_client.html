@@ -1,0 +1,19 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Edit Client - G7 Security</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+    <div class="container">
+        <h1>Edit Client</h1>
+        <form method="post">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button type="submit">Update Client</button>
+        </form>
+        <p><a href="{% url 'client_list' %}">← Back to Client List</a></p>
+    </div>
+</body>
+</html>

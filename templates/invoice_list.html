@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Invoices</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            background: #fff;
+            padding: 20px;
+            border-radius: 10px;
+            max-width: 900px;
+            margin: 0 auto;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        h1 { text-align: center; margin-bottom: 25px; }
+        .btn {
+            display: inline-block;
+            padding: 8px 14px;
+            background: #007bff;
+            color: white;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        .btn:hover { background: #0056b3; }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        th, td {
+            border-bottom: 1px solid #ddd;
+            padding: 8px;
+            text-align: left;
+        }
+        th { background: #007bff; color: white; }
+        .actions a { margin-right: 6px; color: #007bff; text-decoration: none; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>Invoices</h1>
+    <a href="{% url 'add_invoice' %}" class="btn">Add Invoice</a>
+    <a href="{% url 'accounts:admin_dashboard' %}" class="btn" style="background:#6c757d;">Back to Dashboard</a>
+
+    <table>
+        <tr>
+            <th>ID</th>
+            <th>Client</th>
+            <th>Description</th>
+            <th>Amount</th>
+            <th>Due Date</th>
+            <th>Status</th>
+            <th>Actions</th>
+        </tr>
+        {% for invoice in invoices %}
+        <tr>
+            <td>{{ invoice.id }}</td>
+            <td>{{ invoice.client.name }}</td>
+            <td>{{ invoice.description }}</td>
+            <td>${{ invoice.amount }}</td>
+            <td>{{ invoice.due_date }}</td>
+            <td>{{ invoice.status }}</td>
+            <td class="actions">
+                <a href="{% url 'edit_invoice' invoice.id %}">Edit</a>
+                <a href="{% url 'delete_invoice' invoice.id %}" onclick="return confirm('Delete this invoice?')">Delete</a>
+            </td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="7" style="text-align:center;">No invoices found</td></tr>
+        {% endfor %}
+    </table>
+</div>
+</body>
+</html>

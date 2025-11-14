@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Incident Reports</title>
+</head>
+<body>
+    <h2>All Incident Reports</h2>
+    <table border="1" cellpadding="8">
+        <tr>
+            <th>Guard</th>
+            <th>Title</th>
+            <th>Description</th>
+            <th>File</th>
+            <th>Date</th>
+        </tr>
+        {% for i in incidents %}
+        <tr>
+            <td>{{ i.guard.username }}</td>
+            <td>{{ i.title }}</td>
+            <td>{{ i.description }}</td>
+            <td>
+                {% if i.file %}
+                    <a href="{{ i.file.url }}" target="_blank">View File</a>
+                {% else %}
+                    None
+                {% endif %}
+            </td>
+            <td>{{ i.date_reported }}</td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="5">No incidents reported yet.</td></tr>
+        {% endfor %}
+    </table>
+    <p><a href="{% url 'admin_dashboard' %}">← Back to Dashboard</a></p>
+</body>
+</html>

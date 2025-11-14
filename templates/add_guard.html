@@ -1,0 +1,19 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Add Guard - G7 Security</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+    <div class="container">
+        <h1>Add Guard</h1>
+        <form method="post">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button type="submit">Save Guard</button>
+        </form>
+        <p><a href="{% url 'guard_list' %}">← Back to Guard List</a></p>
+    </div>
+</body>
+</html>

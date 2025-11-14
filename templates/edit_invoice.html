@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Edit Invoice</title>
+    <style>
+        body { font-family: Arial, sans-serif; background:#f4f6f9; }
+        .container {
+            background: white;
+            max-width: 600px;
+            margin: 40px auto;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        form { display: flex; flex-direction: column; }
+        label { margin-top: 10px; }
+        input, select, textarea {
+            padding: 8px; margin-top: 5px;
+            border: 1px solid #ccc; border-radius: 5px;
+        }
+        button {
+            margin-top: 20px;
+            background: #007bff; color: white;
+            border: none; padding: 10px;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+        button:hover { background:#0056b3; }
+        a { text-decoration:none; color:#007bff; margin-top:10px; display:inline-block; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h2>Edit Invoice</h2>
+    <form method="POST">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Update</button>
+    </form>
+    <a href="{% url 'invoice_list' %}">← Back to Invoices</a>
+</div>
+</body>
+</html>

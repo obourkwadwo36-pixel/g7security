@@ -1,0 +1,212 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin Dashboard - G7 Security</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <style>
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background-color: #f4f6f9;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: 230px;
+            background-color: #1c1f26;
+            color: #fff;
+            display: flex;
+            flex-direction: column;
+            padding-top: 20px;
+            position: fixed;
+            height: 100%;
+            left: 0;
+            top: 0;
+        }
+        .sidebar h2 {
+            text-align: center;
+            margin-bottom: 20px;
+            font-size: 20px;
+        }
+        .sidebar a {
+            display: block;
+            color: #ddd;
+            text-decoration: none;
+            padding: 12px 20px;
+            margin: 5px 10px;
+            border-radius: 6px;
+            transition: background 0.3s;
+        }
+        .sidebar a:hover {
+            background: #007bff;
+            color: #fff;
+        }
+
+        /* Main content */
+        .main {
+            margin-left: 230px;
+            flex: 1;
+            overflow-y: auto;
+        }
+        header {
+            background: #fff;
+            padding: 15px 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+        }
+        header h1 {
+            color: #333;
+            font-size: 22px;
+            margin: 0;
+        }
+        header a {
+            text-decoration: none;
+            color: white;
+            background: #dc3545;
+            padding: 8px 14px;
+            border-radius: 5px;
+        }
+        header a:hover {
+            background: #b02a37;
+        }
+
+        /* Dashboard body */
+        .content {
+            padding: 25px;
+        }
+        h2 {
+            color: #222;
+            margin-top: 30px;
+            border-left: 5px solid #007bff;
+            padding-left: 10px;
+        }
+        .actions {
+            margin: 10px 0;
+        }
+        .actions a {
+            text-decoration: none;
+            background: #007bff;
+            color: white;
+            padding: 7px 10px;
+            border-radius: 5px;
+            margin-right: 5px;
+            display: inline-block;
+        }
+        .actions a:hover {
+            background: #0056b3;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 1px 4px rgba(0,0,0,0.1);
+        }
+        th, td {
+            border-bottom: 1px solid #eee;
+            padding: 10px;
+            text-align: left;
+        }
+        th {
+            background: #007bff;
+            color: white;
+        }
+        .footer {
+            text-align: center;
+            padding: 15px;
+            color: #555;
+            margin-top: 40px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <h2>G7 Security</h2>
+        <a href="{% url 'accounts:admin_dashboard' %}">🏠 Dashboard</a>
+        <a href="{% url 'guard_list' %}">🧍 Guards</a>
+        <a href="{% url 'client_list' %}">🏢 Clients</a>
+        <a href="{% url 'attendance_list' %}">📋 Attendance</a>
+        <a href="{% url 'view_incidents' %}">⚠️ Incidents</a>
+        <a href="{% url 'invoice_list' %}">💰 Billing</a>
+        <a href="{% url 'accounts:logout' %}" style="background:#dc3545;">🚪 Logout</a>
+    </div>
+
+    <!-- Main area -->
+    <div class="main">
+        <header>
+            <h1>Admin Dashboard</h1>
+            <a href="{% url 'accounts:logout' %}">Logout</a>
+        </header>
+
+        <div class="content">
+            <p>
+                <a href="{% url 'attendance_list' %}" class="btn">📋 View Attendance</a>
+                <a href="{% url 'view_incidents' %}" class="btn">⚠️ View Incidents</a>
+                <a href="{% url 'invoice_list' %}" class="btn">💰 Manage Billing</a>
+            </p>
+
+            <!-- Guards Section -->
+            <h2>Guards</h2>
+            <div class="actions">
+                <a href="{% url 'guard_list' %}">View All Guards</a>
+                <a href="{% url 'add_guard' %}">Add New Guard</a>
+            </div>
+            <table>
+                <tr>
+                    <th>Name</th>
+                    <th>Phone</th>
+                    <th>Shift</th>
+                </tr>
+                {% for guard in guards %}
+                <tr>
+                    <td>{{ guard.full_name }}</td>
+                    <td>{{ guard.phone }}</td>
+                    <td>{{ guard.shift }}</td>
+                </tr>
+                {% empty %}
+                <tr><td colspan="3">No guards added yet.</td></tr>
+                {% endfor %}
+            </table>
+
+            <!-- Clients Section -->
+            <h2>Clients</h2>
+            <div class="actions">
+                <a href="{% url 'client_list' %}">View All Clients</a>
+                <a href="{% url 'add_client' %}">Add New Client</a>
+            </div>
+            <table>
+                <tr>
+                    <th>Company</th>
+                    <th>Contact</th>
+                    <th>Address</th>
+                </tr>
+                {% for client in clients %}
+                <tr>
+                    <td>{{ client.company_name }}</td>
+                    <td>{{ client.contact_number }}</td>
+                    <td>{{ client.address }}</td>
+                </tr>
+                {% empty %}
+                <tr><td colspan="3">No clients added yet.</td></tr>
+                {% endfor %}
+            </table>
+
+            <div class="footer">
+                <p>&copy; 2025 G7 Security. All Rights Reserved.</p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
